@@ -18,9 +18,10 @@ My personal website, hosted on GitHub Pages at **https://hussainzia.github.io/**
 
 ## ✨ Features
 
-- **Animated robotic-arm hero** drawn in SVG and animated with CSS
+- **Robot arm you can steer** in the hero: it follows the pointer with two-joint inverse kinematics and can pick up and stack blocks
 - **Focus areas:** embedded systems, robotics, mechatronics and intelligent automation
-- **Projects** with live demos and source code
+- **Projects** from robotics to web, with photos, filters, live demos and source code
+- **Lab:** drag the sun and watch a simulated version of my dual-axis solar tracker turn to face it
 - **Digital business card** that flips, plus a **Save contact** button that downloads a `.vcf` file for phones
 - Responsive from phones to wide screens, keyboard accessible, and respects "reduce motion" settings
 - No frameworks or build step: plain HTML, CSS and JavaScript
@@ -30,8 +31,9 @@ My personal website, hosted on GitHub Pages at **https://hussainzia.github.io/**
 ```
 index.html            Page content
 assets/css/style.css  Styles (colours match my business card)
-assets/js/main.js     Menu, typing effect, card flip, contact download, scroll animations
+assets/js/main.js     Menu, typing effect, robot arm, project filters, solar tracker, card flip, contact download
 assets/img/logo.svg   HSN logo
+assets/img/projects/  Project photos
 ```
 
 ## ✏️ Updating the site

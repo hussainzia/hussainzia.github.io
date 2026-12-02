@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hussain Zia | Mechatronics Engineering Student</title>
     <meta name="description"
-        content="Hussain Zia is a Mechatronics Engineering student from Karachi, Pakistan, focused on embedded systems, robotics and intelligent automation.">
+        content="Hussain Zia is a Mechatronics Engineering student at Bahria University, Karachi, building robot arms, robot cars, solar trackers and IoT systems.">
     <meta name="theme-color" content="#050b1f">
     <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
 
@@ -41,6 +41,7 @@
                 <a href="#focus">Focus</a>
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
+                <a href="#lab">Lab</a>
                 <a href="#journey">Journey</a>
                 <a href="#card">Card</a>
                 <a href="#contact" class="nav-cta">Contact</a>
@@ -62,8 +63,8 @@
                     </p>
                     <div class="progress" aria-hidden="true"><span></span></div>
                     <p class="hero-lead">
-                        I combine mechanics, electronics and code to build machines that sense, think and move,
-                        from microcontrollers and sensors to robots and automated systems.
+                        I combine mechanics, electronics and code to build machines that sense, think and move:
+                        a robot arm that sorts objects it sees with YOLO, robot cars, a solar tracker and IoT systems.
                     </p>
                     <div class="hero-actions">
                         <a href="#projects" class="btn btn-primary">View my work</a>
@@ -82,9 +83,9 @@
                     </div>
                 </div>
 
-                <!-- Animated robotic arm -->
-                <div class="hero-visual" aria-hidden="true">
-                    <svg class="robot" viewBox="0 0 400 400">
+                <!-- Interactive robotic arm -->
+                <div class="hero-visual">
+                    <svg class="robot" id="arm" viewBox="0 0 400 400" role="img" aria-label="Robot arm you can steer. Move the pointer to aim it, click or tap a block to pick it up, and click again to drop it.">
                         <defs>
                             <linearGradient id="seg" x1="0" y1="0" x2="1" y2="1">
                                 <stop offset="0" stop-color="#1e2a4d" />
@@ -97,40 +98,32 @@
                         </defs>
                         <circle cx="200" cy="210" r="190" fill="url(#glow)" />
                         <circle cx="200" cy="210" r="150" class="orbit-ring" />
-
-                        <!-- circuit traces -->
                         <g class="traces">
                             <path d="M20 300 H90 L110 280 H150" />
                             <path d="M20 70 H80 L100 90 H140" />
-                            <path d="M30 140 H80 L100 160 V200" />
                             <path d="M370 320 H310 L290 340 H250" />
                         </g>
                         <g class="trace-nodes">
-                            <circle cx="150" cy="280" r="4" /><circle cx="140" cy="90" r="4" />
-                            <circle cx="100" cy="200" r="4" /><circle cx="250" cy="340" r="4" />
+                            <circle cx="150" cy="280" r="4" /><circle cx="140" cy="90" r="4" /><circle cx="250" cy="340" r="4" />
                         </g>
-
-                        <!-- base -->
-                        <rect x="130" y="340" width="140" height="22" rx="8" class="part" />
-                        <path d="M155 340 L170 310 H230 L245 340 Z" class="part" />
-
-                        <g class="arm-1">
-                            <rect x="186" y="196" width="28" height="122" rx="14" class="part" />
-                            <circle cx="200" cy="314" r="16" class="joint" /><circle cx="200" cy="314" r="5" class="led" />
-                            <g class="arm-2">
-                                <rect x="196" y="188" width="112" height="28" rx="14" class="part" />
-                                <circle cx="200" cy="202" r="18" class="joint" /><circle cx="200" cy="202" r="6" class="led" />
-                                <g class="arm-3">
-                                    <rect x="292" y="200" width="16" height="52" rx="6" class="part" />
-                                    <circle cx="300" cy="202" r="13" class="joint" /><circle cx="300" cy="202" r="4" class="led" />
-                                    <rect x="286" y="248" width="28" height="10" rx="3" class="part" />
-                                    <g class="finger-l"><rect x="286" y="256" width="7" height="24" rx="3" class="part" /></g>
-                                    <g class="finger-r"><rect x="307" y="256" width="7" height="24" rx="3" class="part" /></g>
-                                </g>
-                            </g>
+                        <line x1="10" y1="362" x2="390" y2="362" class="floor" />
+                        <path d="M165 362 L178 324 H222 L235 362 Z" class="part" />
+                        <rect x="176" y="316" width="48" height="10" rx="5" class="part" />
+                        <g id="blocks"></g>
+                        <g id="link1"><rect x="-13" y="-13" width="136" height="26" rx="13" class="part" /></g>
+                        <g id="link2"><rect x="-11" y="-11" width="117" height="22" rx="11" class="part" /></g>
+                        <g id="grip">
+                            <rect x="-15" y="-4" width="30" height="16" rx="4" class="part" />
+                            <rect id="fingerL" x="-3" y="11" width="6" height="26" rx="3" class="part" />
+                            <rect id="fingerR" x="-3" y="11" width="6" height="26" rx="3" class="part" />
                         </g>
+                        <circle id="j1" r="16" class="joint" /><circle id="l1" r="5" class="led" />
+                        <circle id="j2" r="14" class="joint" /><circle id="l2" r="5" class="led" />
+                        <circle id="j3" r="10" class="joint" /><circle id="l3" r="4" class="led" />
+                        <circle id="aim" r="8" class="aim" />
                     </svg>
-                    <ul class="side-words">
+                    <p class="arm-hud"><span>Point to steer · tap a block to grab it</span><span>Shoulder <b id="angle1">0°</b> · Elbow <b id="angle2">0°</b></span></p>
+                    <ul class="side-words" aria-hidden="true">
                         <li>IDEAS</li>
                         <li>AUTOMATION</li>
                         <li>INNOVATION</li>
@@ -149,19 +142,20 @@
                 </div>
                 <div class="reveal about-text">
                     <p>
-                        I'm <strong>Hussain Zia</strong>, a Mechatronics Engineering student from Karachi, Pakistan.
-                        I'm drawn to the point where hardware meets software: programming the electronics that read
-                        sensors, make decisions and drive motors, and putting them together into robots and
-                        automated systems.
+                        I'm <strong>Hussain Zia</strong>, a Mechatronics Engineering student at <strong>Bahria University, Karachi</strong>.
+                        I'm drawn to the point where hardware meets software, and I like taking a project the whole way:
+                        the CAD model, the circuit, the firmware and the app that controls it. My favourite build so far
+                        is a robot arm that recognises objects with a camera and YOLO, then sorts them into bins.
                     </p>
                     <p>
                         Alongside engineering, I build software. I study modern AI with Python at
-                        <strong>PIAIC</strong> and web development at <strong>Aptech</strong>, which helps me add
-                        data, intelligence and clean interfaces to the machines I design.
+                        <strong>PIAIC</strong> and web development at <strong>Aptech</strong>, and I finished
+                        Stanford's <strong>Code in Place</strong>. That lets me add vision, data and clean
+                        interfaces to the machines I design.
                     </p>
                     <ul class="facts">
                         <li><span>Based in</span> Karachi, Pakistan</li>
-                        <li><span>Studying</span> Mechatronics Engineering</li>
+                        <li><span>Studying</span> Mechatronics Engineering, Bahria University</li>
                         <li><span>Interests</span> Embedded systems, robotics, automation</li>
                         <li><span>Open to</span> Internships, collaborations, projects</li>
                     </ul>
@@ -218,27 +212,39 @@
                 </div>
                 <div class="skills-grid">
                     <div class="skill-group reveal">
-                        <h3>Engineering</h3>
+                        <h3>Hardware</h3>
                         <ul class="chips">
-                            <li>Mechatronics</li><li>Robotics</li><li>Embedded Systems</li><li>Automation</li>
+                            <li>Arduino</li><li>ESP32</li><li>Raspberry Pi</li><li>Sensors</li><li>Servos &amp; motor drivers</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group reveal">
+                        <h3>CAD &amp; simulation</h3>
+                        <ul class="chips">
+                            <li>SolidWorks</li><li>CadQuery</li><li>MATLAB</li><li>NI Multisim</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group reveal">
+                        <h3>Automation</h3>
+                        <ul class="chips">
+                            <li>PLC &amp; ladder logic</li><li>SCADA / HMI</li><li>Modbus</li><li>PWM &amp; VFDs</li>
                         </ul>
                     </div>
                     <div class="skill-group reveal">
                         <h3>Programming</h3>
                         <ul class="chips">
-                            <li>Python</li><li>C#</li><li>JavaScript</li><li>PHP</li><li>PowerShell</li>
+                            <li>C / C++</li><li>Python</li><li>C#</li><li>JavaScript</li><li>PHP</li><li>PowerShell</li>
                         </ul>
                     </div>
                     <div class="skill-group reveal">
                         <h3>Data &amp; AI</h3>
                         <ul class="chips">
-                            <li>TensorFlow</li><li>Pandas</li><li>NumPy</li><li>Gradio</li><li>Streamlit</li><li>Jupyter</li>
+                            <li>YOLO</li><li>TensorFlow</li><li>Pandas</li><li>NumPy</li><li>Gradio</li><li>Streamlit</li><li>Jupyter</li>
                         </ul>
                     </div>
                     <div class="skill-group reveal">
-                        <h3>Web</h3>
+                        <h3>Apps &amp; web</h3>
                         <ul class="chips">
-                            <li>HTML5</li><li>CSS3</li><li>Bootstrap</li><li>Laravel</li><li>.NET</li>
+                            <li>Node.js</li><li>React Native</li><li>Flutter</li><li>Docker</li><li>HTML5 &amp; CSS3</li><li>Bootstrap</li><li>Laravel</li><li>.NET</li>
                         </ul>
                     </div>
                     <div class="skill-group reveal">
@@ -253,7 +259,6 @@
                             <li>Git &amp; GitHub</li><li>VS Code</li><li>Google Colab</li><li>Canva</li>
                         </ul>
                     </div>
-                </div>
             </div>
         </section>
 
@@ -262,24 +267,152 @@
             <div class="container">
                 <div class="section-head reveal">
                     <p class="mono-label">04 · Projects</p>
-                    <h2>Selected work</h2>
+                    <h2>Things I've built</h2>
                 </div>
-                <div class="project-grid">
-                    <article class="project-card reveal">
-                        <div class="project-thumb" style="background-image: url('https://hussainzia.github.io/aptech-coursework/Aptech/E-Project%20Star%20Classes/Project/Assets/banner-5.jpg');"></div>
+                <div class="filters" role="group" aria-label="Filter projects">
+                    <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter" data-filter="robotics" aria-pressed="false">Robotics</button>
+                    <button type="button" class="filter" data-filter="ai" aria-pressed="false">AI &amp; vision</button>
+                    <button type="button" class="filter" data-filter="embedded" aria-pressed="false">Embedded</button>
+                    <button type="button" class="filter" data-filter="iot" aria-pressed="false">IoT</button>
+                    <button type="button" class="filter" data-filter="automation" aria-pressed="false">Automation</button>
+                    <button type="button" class="filter" data-filter="software" aria-pressed="false">Software &amp; web</button>
+                </div>
+                <div class="project-grid" id="projectGrid">
+                    <article class="project-card reveal" data-tags="robotics ai">
+                        <div class="project-thumb" style="background-image: url('assets/img/projects/arm.jpg');" role="img" aria-label="YOLO Robot Arm Sorter"></div>
                         <div class="project-body">
-                            <p class="mono-label">Web · E-Project</p>
-                            <h3>Star Classes Website</h3>
-                            <p>Responsive website for a coaching academy with a hero slider, course search and filters, faculty profiles and a validated contact form.</p>
-                            <ul class="tags"><li>HTML</li><li>CSS</li><li>Bootstrap 5</li><li>JavaScript</li></ul>
+                            <p class="mono-label">Robotics · AI vision</p>
+                            <h3>YOLO Robot Arm Sorter</h3>
+                            <p>A USB camera and YOLO11n spot objects, then inverse kinematics drives a 5-servo arm to sort cups, fruit and balls into bins.</p>
+                            <ul class="tags"><li>Python</li><li>YOLO</li><li>Arduino</li><li>CadQuery</li></ul>
                             <div class="project-links">
-                                <a href="https://hussainzia.github.io/aptech-coursework/Aptech/E-Project%20Star%20Classes/Project/" target="_blank" rel="noopener">Live demo ↗</a>
-                                <a href="https://github.com/hussainzia/aptech-coursework/tree/main/Aptech/E-Project%20Star%20Classes/Project" target="_blank" rel="noopener">Code ↗</a>
+                                <a href="https://github.com/hussainzia/yolo-robot-arm-sorter" target="_blank" rel="noopener">Code ↗</a>
                             </div>
                         </div>
                     </article>
-
-                    <article class="project-card reveal">
+                    <article class="project-card reveal" data-tags="robotics ai embedded">
+                        <div class="project-thumb" style="background-image: url('assets/img/projects/car.jpg');" role="img" aria-label="Robot Car Projects"></div>
+                        <div class="project-body">
+                            <p class="mono-label">Robotics · Embedded</p>
+                            <h3>Robot Car Projects</h3>
+                            <p>7 Arduino and 7 Raspberry Pi builds on one 4WD chassis: line following, obstacle avoiding, human and YOLO person following.</p>
+                            <ul class="tags"><li>C++</li><li>Python</li><li>Raspberry Pi</li><li>SolidWorks</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/arduino-robot-car-projects" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="embedded automation">
+                        <div class="project-thumb" style="background-image: url('assets/img/projects/solar.jpg');" role="img" aria-label="Dual-Axis Solar Tracker"></div>
+                        <div class="project-body">
+                            <p class="mono-label">Embedded · CAD</p>
+                            <h3>Dual-Axis Solar Tracker</h3>
+                            <p>A 3D-printable tracker: four light sensors and an Arduino Nano drive pan and tilt servos to keep the panel facing the sun. Try it in the Lab below.</p>
+                            <ul class="tags"><li>Arduino</li><li>C++</li><li>CadQuery</li><li>SolidWorks</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/dual-axis-solar-tracker" target="_blank" rel="noopener">Code ↗</a>
+                                <a href="#lab" target="_blank" rel="noopener">Try it ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="iot software">
+                        <div class="project-thumb" style="background-image: url('assets/img/projects/street.jpg');" role="img" aria-label="StreetGlow"></div>
+                        <div class="project-body">
+                            <p class="mono-label">IoT · Apps</p>
+                            <h3>StreetGlow</h3>
+                            <p>A simulated street of LDR lamps that solves the real transistor circuit and streams live to React Native and Flutter apps.</p>
+                            <ul class="tags"><li>Node.js</li><li>React Native</li><li>Flutter</li><li>Docker</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/streetglow" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="iot software">
+                        <div class="project-thumb thumb-robot" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 38v4M16 30a11 11 0 0 1 16 0M10 24a19 19 0 0 1 28 0M4 18a27 27 0 0 1 40 0"/></svg></div>
+                        <div class="project-body">
+                            <p class="mono-label">IoT · Apps</p>
+                            <h3>IoT Dashboard</h3>
+                            <p>A phone app and server to watch the solar tracker live and drive the robot car, with a built-in device simulator.</p>
+                            <ul class="tags"><li>Node.js</li><li>WebSocket</li><li>React Native</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/iot-dashboard-node-react-native" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="robotics embedded">
+                        <div class="project-thumb thumb-robot" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 42h18M14 42v-6h10v6"/><circle cx="19" cy="32" r="3"/><path d="M19 29l8-12"/><circle cx="28" cy="15" r="3"/><path d="M31 15h7l4 5M38 15l4-4"/></svg></div>
+                        <div class="project-body">
+                            <p class="mono-label">Robotics · Embedded</p>
+                            <h3>Arduino &amp; ESP32 Robotics</h3>
+                            <p>30+ ready-to-upload robotics sketches for robot cars, robotic arms and ESP32 robots, each with wiring tables.</p>
+                            <ul class="tags"><li>Arduino</li><li>ESP32</li><li>ESP8266</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/Arduino-ESP32-Robotics" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="iot embedded automation">
+                        <div class="project-thumb thumb-robot" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/></svg></div>
+                        <div class="project-body">
+                            <p class="mono-label">IoT · Automation</p>
+                            <h3>Arduino &amp; ESP32 IoT Automation</h3>
+                            <p>52 sketches: sensor guides, ESP32 dashboards, smart home and everyday automation.</p>
+                            <ul class="tags"><li>Arduino</li><li>ESP32</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/Arduino-ESP32-IoT-Automation" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="robotics">
+                        <div class="project-thumb thumb-robot" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M11.3 36.7l4.2-4.2M32.5 15.5l4.2-4.2"/><circle cx="24" cy="24" r="13"/></svg></div>
+                        <div class="project-body">
+                            <p class="mono-label">Robotics · Simulation</p>
+                            <h3>Robotics in MATLAB</h3>
+                            <p>DC motor models, PID control, arm kinematics and dynamics, trajectory planning and wheeled robots, with plain MATLAB.</p>
+                            <ul class="tags"><li>MATLAB</li><li>PID</li><li>Kinematics</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/robotics-mechatronics-matlab" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="automation">
+                        <div class="project-thumb thumb-robot" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M11.3 36.7l4.2-4.2M32.5 15.5l4.2-4.2"/><circle cx="24" cy="24" r="13"/></svg></div>
+                        <div class="project-body">
+                            <p class="mono-label">Automation</p>
+                            <h3>Industrial Automation</h3>
+                            <p>Notes and working code on PLCs, ladder logic, SCADA and HMI, Modbus, PWM and VFDs.</p>
+                            <ul class="tags"><li>PLC</li><li>SCADA</li><li>Modbus</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/industrial-automation-plc-scada" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="embedded">
+                        <div class="project-thumb thumb-robot" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/></svg></div>
+                        <div class="project-body">
+                            <p class="mono-label">Electronics · Bahria lab</p>
+                            <h3>Automatic Street Light</h3>
+                            <p>An LDR and 2N2222A transistor switch that lights up in the dark, designed and simulated in NI Multisim.</p>
+                            <ul class="tags"><li>Multisim</li><li>Electronics</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/automatic-street-light-multisim" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="software">
+                        <div class="project-thumb thumb-code" aria-hidden="true"><span>&gt;_ track</span></div>
+                        <div class="project-body">
+                            <p class="mono-label">Python · Code in Place</p>
+                            <h3>Track Mate</h3>
+                            <p>A student task and progress tracker, my final project for Stanford's Code in Place.</p>
+                            <ul class="tags"><li>Python</li><li>tkinter</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/track-mate" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="software">
                         <div class="project-thumb thumb-code" aria-hidden="true"><span>&gt;_ python</span></div>
                         <div class="project-body">
                             <p class="mono-label">Python · PIAIC</p>
@@ -291,8 +424,20 @@
                             </div>
                         </div>
                     </article>
-
-                    <article class="project-card reveal">
+                    <article class="project-card reveal" data-tags="software">
+                        <div class="project-thumb" style="background-image: url('https://hussainzia.github.io/aptech-coursework/Aptech/E-Project%20Star%20Classes/Project/Assets/banner-5.jpg');" role="img" aria-label="Star Classes Website"></div>
+                        <div class="project-body">
+                            <p class="mono-label">Web · E-Project</p>
+                            <h3>Star Classes Website</h3>
+                            <p>Responsive website for a coaching academy with a hero slider, course search and filters, faculty profiles and a validated contact form.</p>
+                            <ul class="tags"><li>HTML</li><li>CSS</li><li>Bootstrap 5</li><li>JavaScript</li></ul>
+                            <div class="project-links">
+                                <a href="https://hussainzia.github.io/aptech-coursework/Aptech/E-Project%20Star%20Classes/Project/" target="_blank" rel="noopener">Live demo ↗</a>
+                                <a href="https://github.com/hussainzia/aptech-coursework/tree/main/Aptech/E-Project%20Star%20Classes/Project" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="software">
                         <div class="project-thumb thumb-game" aria-hidden="true"><span>✊ ✋ ✌️</span></div>
                         <div class="project-body">
                             <p class="mono-label">JavaScript · Game</p>
@@ -305,23 +450,60 @@
                             </div>
                         </div>
                     </article>
-
-                    <article class="project-card project-soon reveal">
-                        <div class="project-thumb thumb-robot" aria-hidden="true">
-                            <svg viewBox="0 0 48 48"><path d="M10 42h18M14 42v-6h10v6"/><circle cx="19" cy="32" r="3"/><path d="M19 29l8-12"/><circle cx="28" cy="15" r="3"/><path d="M31 15h7l4 5M38 15l4-4"/></svg>
-                        </div>
-                        <div class="project-body">
-                            <p class="mono-label">Mechatronics · In progress</p>
-                            <h3>Robotics &amp; Embedded Projects</h3>
-                            <p>My engineering builds are coming here soon. Follow along on LinkedIn for progress updates.</p>
-                            <ul class="tags"><li>Embedded</li><li>Robotics</li><li>Automation</li></ul>
-                            <div class="project-links">
-                                <a href="https://www.linkedin.com/in/hussain-zia-24470a265" target="_blank" rel="noopener">Follow on LinkedIn ↗</a>
-                            </div>
-                        </div>
-                    </article>
                 </div>
                 <p class="more reveal"><a href="https://github.com/hussainzia?tab=repositories" target="_blank" rel="noopener">See all repositories on GitHub →</a></p>
+            </div>
+        </section>
+
+        <!-- ============ Lab ============ -->
+        <section class="section" id="lab">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="mono-label">05 · Lab</p>
+                    <h2>Try my solar tracker</h2>
+                    <p class="muted">Drag the sun across the sky. Like my <a href="https://github.com/hussainzia/dual-axis-solar-tracker" target="_blank" rel="noopener">dual-axis tracker</a>, the panel compares its four light sensors and turns its pan and tilt servos until they all read the same.</p>
+                </div>
+                <div class="lab reveal">
+                    <div class="lab-stage">
+                        <svg id="solar" viewBox="0 0 600 340" role="img" aria-label="Solar tracker simulation. Drag the sun and the panel turns to face it.">
+                            <defs>
+                                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#0c1f52" />
+                                    <stop offset="1" stop-color="#081230" />
+                                </linearGradient>
+                                <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+                                    <stop offset="0" stop-color="#ffd166" stop-opacity="0.55" />
+                                    <stop offset="1" stop-color="#ffd166" stop-opacity="0" />
+                                </radialGradient>
+                            </defs>
+                            <rect width="600" height="340" fill="url(#sky)" />
+                            <path id="dayPath" class="sky-arc" />
+                            <line id="ray" class="ray" />
+                            <line id="normal" class="normal" />
+                            <g id="sun"><circle r="46" fill="url(#sunGlow)" /><circle r="18" fill="#ffd166" /></g>
+                            <rect x="0" y="300" width="600" height="40" fill="#060d24" />
+                            <line x1="0" y1="300" x2="600" y2="300" class="floor" />
+                            <path d="M282 300 L288 262 H312 L318 300 Z" class="tracker-part" />
+                            <g id="panel">
+                                <rect x="-3" y="-16" width="6" height="16" fill="#94a3c4" />
+                                <rect x="-62" y="-28" width="124" height="12" rx="3" fill="#1e3a8a" stroke="#22d3ee" stroke-width="1.5" />
+                                <path d="M-46 -28v12M-31 -28v12M-15 -28v12M0 -28v12M15 -28v12M31 -28v12M46 -28v12" stroke="#22d3ee" stroke-opacity="0.35" />
+                            </g>
+                            <circle cx="300" cy="262" r="8" class="tracker-joint" />
+                        </svg>
+                    </div>
+                    <div class="lab-panel">
+                        <p class="lab-power"><span id="power">0</span>%<small>of full sunlight on the panel</small></p>
+                        <div class="ldr" id="ldr">
+                            <div><span>Top left</span><i><b></b></i><em>0</em></div>
+                            <div><span>Top right</span><i><b></b></i><em>0</em></div>
+                            <div><span>Bottom left</span><i><b></b></i><em>0</em></div>
+                            <div><span>Bottom right</span><i><b></b></i><em>0</em></div>
+                        </div>
+                        <p class="lab-servos">Pan servo <b id="pan">0°</b> · Tilt servo <b id="tilt">0°</b></p>
+                        <button class="btn btn-outline" id="dayCycle" type="button" aria-pressed="false">Play a day</button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -329,21 +511,27 @@
         <section class="section" id="journey">
             <div class="container">
                 <div class="section-head reveal">
-                    <p class="mono-label">05 · Journey</p>
+                    <p class="mono-label">06 · Journey</p>
                     <h2>Education &amp; learning</h2>
                 </div>
                 <ol class="timeline">
                     <li class="reveal">
                         <span class="badge">Current</span>
                         <h3>Mechatronics Engineering</h3>
-                        <p class="where">Undergraduate student</p>
-                        <p>Studying how mechanical systems, electronics and control software work together, with a focus on embedded systems and robotics.</p>
+                        <p class="where">Bahria University, Karachi Campus</p>
+                        <p>Studying how mechanical systems, electronics and control software work together, with a focus on embedded systems and robotics. Lab work includes my <a href="https://github.com/hussainzia/automatic-street-light-multisim" target="_blank" rel="noopener">automatic street light</a> in Multisim.</p>
                     </li>
                     <li class="reveal">
                         <span class="badge">AI &amp; Python</span>
                         <h3>Modern AI with Python</h3>
                         <p class="where">PIAIC (Presidential Initiative for Artificial Intelligence &amp; Computing)</p>
                         <p>Python fundamentals through to data analysis, building the projects in <a href="https://github.com/hussainzia/python-mini-projects" target="_blank" rel="noopener">python-mini-projects</a>.</p>
+                    </li>
+                    <li class="reveal">
+                        <span class="badge">Python</span>
+                        <h3>Code in Place</h3>
+                        <p class="where">Stanford University</p>
+                        <p>Stanford's free introduction to programming in Python. My final project was <a href="https://github.com/hussainzia/track-mate" target="_blank" rel="noopener">Track Mate</a>, a student task tracker.</p>
                     </li>
                     <li class="reveal">
                         <span class="badge">Web</span>
@@ -359,7 +547,7 @@
         <section class="section section-alt" id="card">
             <div class="container card-section">
                 <div class="section-head reveal">
-                    <p class="mono-label">06 · Business card</p>
+                    <p class="mono-label">07 · Business card</p>
                     <h2>My digital card</h2>
                     <p class="muted">Tap the card to flip it, or save my contact straight to your phone.</p>
                 </div>
@@ -397,7 +585,7 @@
         <section class="section" id="contact">
             <div class="container contact">
                 <div class="reveal">
-                    <p class="mono-label">07 · Contact</p>
+                    <p class="mono-label">08 · Contact</p>
                     <h2>Let's build something <span class="accent">together</span></h2>
                     <p class="muted">Internships, projects or just talking robots, my inbox is open.</p>
                 </div>
