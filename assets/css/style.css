@@ -452,6 +452,47 @@ h2 {
 @keyframes grip-l { 0%, 40%, 100% { transform: rotate(0); } 55%, 85% { transform: rotate(14deg); } }
 @keyframes grip-r { 0%, 40%, 100% { transform: rotate(0); } 55%, 85% { transform: rotate(-14deg); } }
 
+.robot {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.robot .floor {
+  stroke: rgba(34, 211, 238, 0.45);
+  stroke-width: 2;
+}
+
+.robot .aim {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.robot .aim.on {
+  opacity: 1;
+}
+
+.arm-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  max-width: 480px;
+  margin: 6px auto 0;
+  font: 0.8rem var(--font-mono);
+  color: var(--muted);
+}
+
+.arm-hud b {
+  color: var(--cyan);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .side-words {
   position: absolute;
   top: 6%;
@@ -613,7 +654,7 @@ h2 {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -649,10 +690,44 @@ h2 {
 
 /* Projects */
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -24px 0 32px;
+}
+
+.filter {
+  min-height: 42px;
+  padding: 0 18px;
+  font: 500 0.9rem var(--font-body);
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.filter:hover {
+  color: var(--text);
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+.filter[aria-pressed="true"] {
+  color: #03101f;
+  background: var(--grad);
+  border-color: transparent;
+}
+
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+}
+
+.project-card[hidden] {
+  display: none;
 }
 
 .project-card {
@@ -674,10 +749,16 @@ h2 {
   display: grid;
   place-items: center;
   height: 190px;
-  background-color: var(--surface-2);
+  background-color: #fff;
   background-size: cover;
   background-position: center;
   border-bottom: 1px solid var(--line);
+}
+
+.thumb-robot,
+.thumb-code,
+.thumb-game {
+  background-color: var(--surface-2);
 }
 
 .thumb-code {
@@ -765,6 +846,148 @@ h2 {
   color: var(--cyan);
   font-weight: 600;
   text-decoration: none;
+}
+
+/* Lab: solar tracker */
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.lab-stage {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+#solar {
+  width: 100%;
+  height: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+#solar.dragging {
+  cursor: grabbing;
+}
+
+#solar .sky-arc {
+  fill: none;
+  stroke: rgba(255, 209, 102, 0.25);
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+}
+
+#solar .ray {
+  stroke: rgba(255, 209, 102, 0.55);
+  stroke-width: 2;
+  stroke-dasharray: 3 6;
+}
+
+#solar .normal {
+  stroke: var(--cyan);
+  stroke-width: 2;
+}
+
+#solar .floor {
+  stroke: rgba(34, 211, 238, 0.45);
+  stroke-width: 2;
+}
+
+#solar .tracker-part {
+  fill: #1e2a4d;
+  stroke: rgba(56, 189, 248, 0.7);
+  stroke-width: 1.5;
+}
+
+#solar .tracker-joint {
+  fill: #0a1330;
+  stroke: var(--cyan);
+  stroke-width: 2;
+}
+
+.lab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.lab-power {
+  font: 700 clamp(2.6rem, 6vw, 3.4rem) / 1 var(--font-head);
+  color: #ffd166;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-power small {
+  display: block;
+  margin-top: 8px;
+  font: 400 0.9rem var(--font-body);
+  color: var(--muted);
+}
+
+.ldr {
+  display: grid;
+  gap: 10px;
+}
+
+.ldr div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr) 3em;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+
+.ldr span {
+  color: var(--muted);
+}
+
+.ldr i {
+  height: 8px;
+  background: rgba(148, 163, 196, 0.18);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ldr b {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #f59e0b, #ffd166);
+  border-radius: 4px;
+}
+
+.ldr em {
+  font: 0.85rem var(--font-mono);
+  font-style: normal;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-servos {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.lab-servos b {
+  color: var(--cyan);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-panel .btn {
+  margin-top: auto;
+}
+
+.section-head a {
+  color: var(--cyan);
 }
 
 /* Journey timeline */
@@ -1094,8 +1317,13 @@ a.contact-item:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .skills-grid {
+  .skills-grid,
+  .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1160,10 +1388,6 @@ a.contact-item:hover {
     display: none;
   }
 
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-
   .section {
     padding: 80px 0;
   }
@@ -1176,6 +1400,7 @@ a.contact-item:hover {
 
   .focus-grid,
   .skills-grid,
+  .project-grid,
   .facts {
     grid-template-columns: 1fr;
   }
