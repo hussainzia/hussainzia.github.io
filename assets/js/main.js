@@ -44,7 +44,7 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 // ---------- Rotating focus words in the hero ----------
-const words = ["Embedded Systems", "Robotics", "Mechatronics", "Intelligent Automation"];
+const words = ["Embedded Systems", "Robotics", "Computer Vision", "Mechatronics", "IoT", "Intelligent Automation"];
 const rotator = $("#rotator");
 
 if (!reduceMotion) {
@@ -90,6 +90,7 @@ $("#saveContact").addEventListener("click", () => {
         "N:Zia;Hussain;;;",
         "FN:Hussain Zia",
         "TITLE:Mechatronics Engineering Student",
+        "ORG:Bahria University Karachi Campus",
         "EMAIL;TYPE=INTERNET:hussainzia1847h@gmail.com",
         "ADR;TYPE=HOME:;;;Karachi;;;Pakistan",
         "URL:https://hussainzia.github.io/",
