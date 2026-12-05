@@ -6,13 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hussain Zia | Mechatronics Engineering Student</title>
     <meta name="description"
-        content="Hussain Zia is a Mechatronics Engineering student at Bahria University, Karachi, building robot arms, robot cars, solar trackers and IoT systems.">
+        content="Hussain Zia is a Mechatronics Engineering student at Bahria University, Karachi, building robot arms, embedded fault diagnostics, EV battery management firmware and IoT systems.">
     <meta name="theme-color" content="#050b1f">
     <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
 
     <!-- Social preview -->
     <meta property="og:title" content="Hussain Zia | Mechatronics Engineering Student">
-    <meta property="og:description" content="Mechatronics Engineering student at Bahria University, Karachi. Robot arms, robot cars, solar trackers and IoT systems, with a robot arm you can steer.">
+    <meta property="og:description" content="Mechatronics Engineering student at Bahria University, Karachi. Robot arms, embedded diagnostics, EV battery management and IoT systems, with a robot arm you can steer.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hussainzia.github.io/">
     <meta property="og:site_name" content="Hussain Zia">
@@ -22,7 +22,7 @@
     <meta property="og:image:alt" content="Hussain Zia, Mechatronics Engineering Student, with his HSN badge and a robot arm">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Hussain Zia | Mechatronics Engineering Student">
-    <meta name="twitter:description" content="Robot arms, robot cars, solar trackers and IoT systems, from CAD and circuits to firmware and apps.">
+    <meta name="twitter:description" content="Robot arms, embedded diagnostics, EV battery management and IoT systems, from CAD and circuits to firmware and apps.">
     <meta name="twitter:image" content="https://hussainzia.github.io/assets/img/social-preview.jpg">
     <link rel="canonical" href="https://hussainzia.github.io/">
     <script type="application/ld+json">
@@ -304,6 +304,43 @@
                     <button type="button" class="filter" data-filter="software" aria-pressed="false">Software &amp; web</button>
                 </div>
                 <div class="project-grid" id="projectGrid">
+                    <article class="project-card reveal" data-tags="embedded">
+                        <div class="project-thumb" style="background-image: url('assets/img/projects/embedtrace.jpg');" role="img" aria-label="EmbedTrace dashboard replaying a firmware stall"></div>
+                        <div class="project-body">
+                            <p class="mono-label">Embedded · Research</p>
+                            <h3>EmbedTrace</h3>
+                            <p>A black box for microcontrollers: keeps 64 samples around a fault in 512 bytes and explains the cause. In 5,500 simulated runs it diagnosed 87.5% correctly, against 92.8% for a logger using 16 times the memory.</p>
+                            <ul class="tags"><li>C</li><li>STM32</li><li>Python</li><li>UART/SPI/I2C</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/EmbedTrace" target="_blank" rel="noopener">Code ↗</a>
+                                <a href="https://hussainzia.github.io/EmbedTrace/dashboard/" target="_blank" rel="noopener">Live demo ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="embedded automation">
+                        <div class="project-thumb" style="background-image: url('assets/img/projects/voltguard.jpg');" role="img" aria-label="VoltGuard detecting a developing internal short in a battery cell"></div>
+                        <div class="project-body">
+                            <p class="mono-label">Embedded · Automotive EV · VLSI</p>
+                            <h3>VoltGuard EV Battery Management</h3>
+                            <p>STM32 battery management firmware for a 96-cell EV pack that spots internal short circuits early, plus a Verilog safety monitor synthesised to SkyWater 130 nm. Tested in simulation; in one run it flagged a short 84 hours before the thermal event.</p>
+                            <ul class="tags"><li>C11</li><li>STM32</li><li>CAN</li><li>Verilog</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/VoltGuard-EV-BMS" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="ai software">
+                        <div class="project-thumb" style="background-image: url('assets/img/projects/findmystuff.jpg');" role="img" aria-label="FindMyStuff dashboard showing a room plan and tracked objects"></div>
+                        <div class="project-body">
+                            <p class="mono-label">AI vision · Software</p>
+                            <h3>FindMyStuff</h3>
+                            <p>Watches a room through a camera and remembers where your things are, so you can ask where you left your keys. YOLO detection, Kalman tracking and a local SQLite memory, with no cloud.</p>
+                            <ul class="tags"><li>Python</li><li>YOLO</li><li>React</li><li>SQLite</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/FindMyStuff-AI" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
                     <article class="project-card reveal" data-tags="robotics ai">
                         <div class="project-thumb" style="background-image: url('assets/img/projects/arm.jpg');" role="img" aria-label="YOLO Robot Arm Sorter"></div>
                         <div class="project-body">
