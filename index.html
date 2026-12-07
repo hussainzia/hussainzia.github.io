@@ -36,7 +36,7 @@
         "email": "mailto:hussainzia1847h@gmail.com",
         "address": { "@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK" },
         "affiliation": { "@type": "CollegeOrUniversity", "name": "Bahria University, Karachi Campus" },
-        "knowsAbout": ["Robotics", "ROS 2", "Embedded systems", "Intelligent automation", "Mechatronics", "Computer vision", "IoT", "Simulation"],
+        "knowsAbout": ["Robotics", "ROS 2", "Embedded systems", "Intelligent automation", "Mechatronics", "Computer vision", "IoT", "Simulation", "Quantum control"],
         "sameAs": ["https://github.com/hussainzia", "https://www.linkedin.com/in/hussain-zia-24470a265"]
     }
     </script>
@@ -173,7 +173,7 @@
                         </p>
                         <ul class="chips avail-areas">
                             <li>Robotics &amp; ROS 2</li><li>Embedded firmware (STM32, ESP32)</li><li>AI vision (YOLO)</li>
-                            <li>Control &amp; simulation</li><li>IoT systems</li><li>Industrial automation</li>
+                            <li>Control &amp; simulation</li><li>Quantum control</li><li>IoT systems</li><li>Industrial automation</li>
                         </ul>
                     </div>
                     <div class="avail-cta">
@@ -290,7 +290,7 @@
                     <div class="skill-group reveal">
                         <h3>Data &amp; AI</h3>
                         <ul class="chips">
-                            <li>YOLO</li><li>TensorFlow</li><li>Pandas</li><li>NumPy</li><li>Gradio</li><li>Streamlit</li><li>Jupyter</li>
+                            <li>YOLO</li><li>TensorFlow</li><li>Pandas</li><li>NumPy</li><li>SciPy</li><li>Gradio</li><li>Streamlit</li><li>Jupyter</li>
                         </ul>
                     </div>
                     <div class="skill-group reveal">
@@ -329,9 +329,22 @@
                     <button type="button" class="filter" data-filter="iot" aria-pressed="false">IoT</button>
                     <button type="button" class="filter" data-filter="automation" aria-pressed="false">Automation</button>
                     <button type="button" class="filter" data-filter="sim" aria-pressed="false">Simulation</button>
+                    <button type="button" class="filter" data-filter="research" aria-pressed="false">Research</button>
                     <button type="button" class="filter" data-filter="software" aria-pressed="false">Software &amp; web</button>
                 </div>
                 <div class="project-grid" id="projectGrid">
+                    <article class="project-card reveal" data-tags="research sim">
+                        <div class="project-thumb" style="background-image: url('assets/img/projects/qubit.jpg');" role="img" aria-label="Optimised DRAG and GRAPE pulses and the qubit level populations they produce"></div>
+                        <div class="project-body">
+                            <p class="mono-label">New · Research · Quantum</p>
+                            <h3>Fast, Robust Qubit Gates (Quantum Control)</h3>
+                            <p>A research study of pulse-level control on a superconducting transmon qubit: Gaussian vs DRAG vs GRAPE optimal control, with leakage, decoherence and calibration errors. GRAPE reaches exact X gates from 4.5 ns; a robust variant is 15–500× more tolerant to drift on gates of 12 ns and longer.</p>
+                            <ul class="tags"><li>Python</li><li>NumPy/SciPy</li><li>Optimal control</li><li>Lindblad</li></ul>
+                            <div class="project-links">
+                                <a href="https://github.com/hussainzia/qubit-pulse-control" target="_blank" rel="noopener">Paper &amp; code ↗</a>
+                            </div>
+                        </div>
+                    </article>
                     <article class="project-card reveal" data-tags="software sim">
                         <div class="project-thumb" style="background-image: url('assets/img/projects/airband.jpg');" role="img" aria-label="Airband radio simulator: map with radio coverage rings and a COM1 radio panel"></div>
                         <div class="project-body">
@@ -357,7 +370,7 @@
                             </div>
                         </div>
                     </article>
-                    <article class="project-card reveal" data-tags="embedded">
+                    <article class="project-card reveal" data-tags="embedded research">
                         <div class="project-thumb" style="background-image: url('assets/img/projects/embedtrace.jpg');" role="img" aria-label="EmbedTrace dashboard replaying a firmware stall"></div>
                         <div class="project-body">
                             <p class="mono-label">Embedded · Research</p>
@@ -370,7 +383,7 @@
                             </div>
                         </div>
                     </article>
-                    <article class="project-card reveal" data-tags="embedded automation">
+                    <article class="project-card reveal" data-tags="embedded automation research">
                         <div class="project-thumb" style="background-image: url('assets/img/projects/voltguard.jpg');" role="img" aria-label="VoltGuard detecting a developing internal short in a battery cell"></div>
                         <div class="project-body">
                             <p class="mono-label">Embedded · Automotive EV · VLSI</p>
