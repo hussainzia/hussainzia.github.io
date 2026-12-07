@@ -44,7 +44,7 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 // ---------- Rotating focus words in the hero ----------
-const words = ["Embedded Systems", "Robotics", "ROS 2", "Computer Vision", "Mechatronics", "Simulation", "IoT", "Intelligent Automation"];
+const words = ["Embedded Systems", "Robotics", "ROS 2", "Computer Vision", "Mechatronics", "Simulation", "Quantum Control", "IoT", "Intelligent Automation"];
 const rotator = $("#rotator");
 
 if (!reduceMotion) {
