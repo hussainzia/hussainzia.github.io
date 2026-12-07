@@ -6,6 +6,8 @@
 
 **Mechatronics Engineering Student · Embedded Systems · Robotics · Intelligent Automation**
 
+🟢 **Available for internships and research projects:** [hussainzia1847h@gmail.com](mailto:hussainzia1847h@gmail.com)
+
 [![Live site](https://img.shields.io/badge/Live%20site-hussainzia.github.io-1e9bff?style=for-the-badge)](https://hussainzia.github.io/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Hussain%20Zia-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hussain-zia-24470a265)
 [![GitHub](https://img.shields.io/badge/GitHub-hussainzia-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hussainzia)
@@ -19,8 +21,9 @@ My personal website, hosted on GitHub Pages at **https://hussainzia.github.io/**
 ## ✨ Features
 
 - **Robot arm you can steer** in the hero: it follows the pointer with two-joint inverse kinematics and can pick up and stack blocks
+- **Availability banner** right under the hero: open for internships and research projects, with email and LinkedIn buttons
 - **Focus areas:** embedded systems, robotics, mechatronics and intelligent automation
-- **Projects** from robotics to web, with photos, filters, live demos and source code
+- **Projects** from robotics to web, with photos, filters, live demos and source code (newest: the Airband VHF radio simulator and a ROS 2 turtle mandala)
 - **Lab:** drag the sun and watch a simulated version of my dual-axis solar tracker turn to face it
 - **Digital business card** that flips, plus a **Save contact** button that downloads a `.vcf` file for phones
 - Responsive from phones to wide screens, keyboard accessible, and respects "reduce motion" settings
