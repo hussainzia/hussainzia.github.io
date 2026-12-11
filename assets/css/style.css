@@ -1504,3 +1504,38 @@ a.contact-item:hover {
     min-width: 0;
   }
 }
+
+/* What I'm seeking (inside the availability card) */
+
+.seek-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+  list-style: none;
+}
+
+.seek-list li {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.seek-list h3 {
+  margin-bottom: 6px;
+  font: 600 1rem var(--font-head);
+  color: var(--cyan);
+}
+
+.seek-list p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 1100px) {
+  .seek-list {
+    grid-template-columns: 1fr;
+  }
+}
