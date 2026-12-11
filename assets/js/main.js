@@ -44,7 +44,7 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 // ---------- Rotating focus words in the hero ----------
-const words = ["Embedded Systems", "Robotics", "ROS 2", "Computer Vision", "Mechatronics", "Simulation", "Quantum Control", "IoT", "Intelligent Automation"];
+const words = ["Embedded Systems", "Robotics", "ROS 2", "Computer Vision", "Mechatronics", "Simulation", "Quantum Control", "Machine Learning", "IoT", "Intelligent Automation"];
 const rotator = $("#rotator");
 
 if (!reduceMotion) {
@@ -96,7 +96,7 @@ $("#saveContact").addEventListener("click", () => {
         "URL:https://hussainzia.github.io/",
         "X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/hussain-zia-24470a265",
         "X-SOCIALPROFILE;TYPE=github:https://github.com/hussainzia",
-        "NOTE:Available for internships and research projects | LinkedIn: linkedin.com/in/hussain-zia-24470a265 | GitHub: github.com/hussainzia",
+        "NOTE:Seeking research projects and an international exchange program (bachelor's) | LinkedIn: linkedin.com/in/hussain-zia-24470a265 | GitHub: github.com/hussainzia",
         "END:VCARD",
     ].join("\r\n");
 
