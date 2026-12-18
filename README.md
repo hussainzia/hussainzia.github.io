@@ -23,7 +23,7 @@ My personal website, hosted on GitHub Pages at **https://hussainzia.github.io/**
 - **Robot arm you can steer** in the hero: it follows the pointer with two-joint inverse kinematics and can pick up and stack blocks
 - **Opportunities banner** right under the hero: a formal statement that I am seeking research projects and an international exchange program for bachelor's students, plus internships, with email and LinkedIn buttons
 - **Focus areas:** embedded systems, robotics, mechatronics and intelligent automation
-- **Projects** from robotics to web, with photos, filters, live demos and source code (newest: battery remaining-life prognostics, an EV fleet charging optimizer, a portfolio risk engine, real-time object detection and the Atlas AI stack)
+- **Projects** from robotics to web, with photos, filters, live demos and source code (newest: FinField neural heat-sink design and a PLC box sorter with encoder tracking, both with live browser demos, plus battery remaining-life prognostics, an EV fleet charging optimizer and a portfolio risk engine)
 - **Lab:** drag the sun and watch a simulated version of my dual-axis solar tracker turn to face it
 - **Digital business card** that flips, plus a **Save contact** button that downloads a `.vcf` file for phones
 - Responsive from phones to wide screens, keyboard accessible, and respects "reduce motion" settings
