@@ -350,6 +350,32 @@
                     <button type="button" class="filter" data-filter="software" aria-pressed="false">Software &amp; web</button>
                 </div>
                 <div class="project-grid" id="projectGrid">
+                    <article class="project-card reveal" data-tags="research ai sim">
+                        <div class="project-thumb" style="background-image: url('assets/img/projects/finfield.jpg');" role="img" aria-label="Free-form pin-fin heat sink with 49 pins of different heights, tallest near the heater"></div>
+                        <div class="project-body">
+                            <p class="mono-label">New · Research · Thermal design</p>
+                            <h3>FinField: Neural Heat-Sink Design</h3>
+                            <p>Where should the metal go on a heat sink? A residual neural network and a plate heat-transfer solver pick the heights of 49 cooling pins at equal metal volume, cutting peak temperature by 2.5%. Adjoint-gradient optimisation of every pin raises that to 2.9%, a ten-network ensemble adds calibrated error bars, and a Monte Carlo study shows airflow, not machining, decides the winner. Exports a SOLIDWORKS-ready STEP part.</p>
+                            <ul class="tags"><li>Python</li><li>scikit-learn</li><li>SciPy</li><li>CadQuery</li><li>JavaScript</li></ul>
+                            <div class="project-links">
+                                <a href="https://hussainzia.github.io/FinField/" target="_blank" rel="noopener">Try it ↗</a>
+                                <a href="https://github.com/hussainzia/FinField" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card reveal" data-tags="automation sim">
+                        <div class="project-thumb" style="background-image: url('assets/img/projects/plcsorter.jpg');" role="img" aria-label="Simulated conveyor with height sensors, a pneumatic pusher and tall and short bins"></div>
+                        <div class="project-body">
+                            <p class="mono-label">New · Automation · PLC</p>
+                            <h3>PLC Box Sorter with Encoder Tracking</h3>
+                            <p>A tall/short box sorting line in Mitsubishi ladder logic and IEC Structured Text. A belt encoder and a shift register track several boxes at once, and three alarms supervise the cylinder and belt. Runs in a Python PLC interpreter and a browser simulator with live ladder power flow, and talks Modbus TCP to SCADA. 55 automated tests.</p>
+                            <ul class="tags"><li>Ladder logic</li><li>Structured Text</li><li>Python</li><li>Modbus TCP</li></ul>
+                            <div class="project-links">
+                                <a href="https://hussainzia.github.io/plc-box-sorter/" target="_blank" rel="noopener">Try it ↗</a>
+                                <a href="https://github.com/hussainzia/plc-box-sorter" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
+                        </div>
+                    </article>
                     <article class="project-card reveal" data-tags="research ai">
                         <div class="project-thumb" style="background-image: url('assets/img/projects/batteryrul.jpg');" role="img" aria-label="Capacity fade of four NASA lithium-ion cells down to the end-of-life threshold"></div>
                         <div class="project-body">
